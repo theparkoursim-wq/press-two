@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual call center staffing calculator | press-two</title>
+<meta name="description" content="Work out how many single-language agents one bilingual agent replaces at your call volume. Exact queueing model, runs in your browser.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 1h14v14H1z' fill='white' stroke='black' stroke-width='2'/><path d='M1 1h14L1 15z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="https://github.com/theparkoursim-wq/press-two">press-two</a>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" lang="en"><kbd>1</kbd> English</button>
+    <button type="button" data-lang="es" lang="es"><kbd>2</kbd> Español</button>
+  </div>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <form id="form" autocomplete="off">
+    <p>
+      <span data-t="f1"></span> <input name="en" type="number" min="1" max="300" value="60" required data-label="lEn">
+      <span data-t="f2"></span> <input name="es" type="number" min="1" max="300" value="15" required data-label="lEs">
+      <span data-t="f3"></span>
+      <input name="ahtEn" type="number" min="30" max="3600" value="300" required data-label="lAhtEn"> <span data-t="f4"></span>
+      <input name="ahtEs" type="number" min="30" max="3600" value="300" required data-label="lAhtEs"> <span data-t="f5"></span>
+      <input name="patience" type="number" min="10" max="3600" value="120" required data-label="lPat"> <span data-t="f6"></span>
+      <input name="target" type="number" min="1" max="30" step="0.5" value="5" required data-label="lTar"><span data-t="f7"></span>
+    </p>
+  </form>
+
+  <p id="answer" role="status"></p>
+  <p id="pay"></p>
+
+  <section aria-labelledby="h-teams">
+    <h2 id="h-teams" data-t="teams"></h2>
+    <ul class="key">
+      <li><i class="a en"></i><span data-t="kEn"></span></li>
+      <li><i class="a es"></i><span data-t="kEs"></span></li>
+      <li><i class="a bi"></i><span data-t="kBi"></span></li>
+    </ul>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th scope="col" data-t="cBi"></th><th scope="col" data-t="cTeam"></th><th scope="col" class="n" data-t="cTotal"></th>
+          <th scope="col" class="n" data-t="cLost"></th><th scope="col" class="n" data-t="cWorth"></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-floor">
+    <div class="head">
+      <h2 id="h-floor" data-t="floor"></h2>
+      <button type="button" id="run"></button>
+    </div>
+    <p data-t="floorText"></p>
+    <div class="floors">
+      <div class="floor" id="floor-a"></div>
+      <div class="floor" id="floor-b"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how" data-t="how"></h2>
+    <p data-t="how1"></p>
+    <p data-t="how2"></p>
+    <p><span data-t="how3"></span> <a href="https://www.iaorifors.com/paper/10922">Stanford &amp; Grassmann, <cite>The bilingual server system</cite>, INFOR 31(4), 1993</a>.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

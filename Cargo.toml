@@ -1,0 +1,19 @@
+[package]
+name = "press-two"
+version = "0.1.0"
+edition = "2021"
+description = "Exact queueing model for bilingual call centers: how many single-language agents is one bilingual agent worth?"
+license = "MIT"
+repository = "https://github.com/theparkoursim-wq/press-two"
+keywords = ["call-center", "queueing", "erlang", "staffing", "bilingual"]
+categories = ["mathematics", "simulation", "wasm"]
+
+[lib]
+name = "press_two"
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true
